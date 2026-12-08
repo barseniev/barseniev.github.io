@@ -1,11 +1,273 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>My CV</title>
-  </head>
-  <body>
-    <h1>Your Name</h1>
-    <p>Welcome to my CV website.</p>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Boris Arseniev, research engineer at Skoltech. Quantum algorithms for differential equations, Hamiltonian simulation, and wave propagation.">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Boris Arseniev | Quantum algorithms</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --ink: #1b2b29;
+      --muted: #4a605d;
+      --rule: #cbd4cb;
+      --accent: #165f52;
+      --dark: #102b2a;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: .24em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, .paper-title { font-family: var(--serif); font-weight: normal; }
+    h1 { font-size: clamp(3rem, 8vw, 6.4rem); line-height: .96; letter-spacing: -.06em; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.04em; }
+    h3 { font-size: 1.08rem; line-height: 1.35; }
+    p + p { margin-top: .65rem; }
+    .wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+    .skip { position: absolute; inset: .5rem auto auto .5rem; padding: .5rem; background: white; transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    .top, .nav, .actions, .footer { display: flex; flex-wrap: wrap; align-items: center; }
+    .top { justify-content: space-between; gap: .75rem 2rem; padding: 1.2rem 0; }
+    .brand { font-weight: 720; }
+    .nav { gap: .35rem 1.15rem; }
+    .nav a, .brand { color: var(--ink); text-decoration: none; }
+    .nav a:hover, .brand:hover { text-decoration: underline; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      background: var(--dark);
+      color: #f6f7ee;
+      border-radius: .65rem;
+      overflow: hidden;
+    }
+    .intro { padding: clamp(1.7rem, 5vw, 4rem); }
+    .affiliation { color: #b7dbce; margin-bottom: 1rem; font-size: .94rem; font-weight: 600; }
+    .lead { color: #e0ece5; font-size: clamp(1.06rem, 2vw, 1.22rem); margin-top: 1.25rem; max-width: 39ch; }
+    .actions { gap: .8rem 1.25rem; margin-top: 1.6rem; }
+    .actions a { color: #e8f4ec; }
+    .print {
+      border: 0; border-radius: .3rem; padding: .52rem .9rem;
+      background: #d7ebd8; color: var(--dark); font: inherit; font-weight: 650; cursor: pointer;
+    }
+    .print:hover { background: white; }
+    .wave { width: 100%; height: 100%; min-height: 17rem; display: block; }
+    .section { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.45fr); gap: 1.2rem 2.5rem; padding: 2.75rem 0; border-bottom: 1px solid var(--rule); }
+    .section:last-child { border-bottom: 0; }
+    .summary { font-size: 1.12rem; max-width: 68ch; }
+    .topics { list-style: none; padding: 0; margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .topics li { border: 1px solid var(--rule); border-radius: 2rem; padding: .25rem .7rem; font-size: .88rem; color: var(--accent); }
+    .entries { list-style: none; margin: 0; padding: 0; }
+    .entries > li + li { border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 1rem; }
+    .meta { color: var(--muted); font-size: .9rem; }
+    .paper-title { font-size: clamp(1.25rem, 2.5vw, 1.65rem); line-height: 1.24; margin: .25rem 0 .45rem; }
+    .description { margin-top: .35rem; }
+    .section-note { margin-top: .7rem; }
+    details { margin-top: 1.3rem; }
+    summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+    details .entries { margin-top: .9rem; }
+    .subheading { margin-top: 1.55rem; margin-bottom: .65rem; }
+    .footer { justify-content: space-between; gap: .5rem 1rem; border-top: 1px solid var(--rule); padding: 1.3rem 0 2rem; }
+    @media (max-width: 48rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero, .section { grid-template-columns: 1fr; }
+      .wave { height: 13rem; min-height: 0; }
+      .section { padding: 2rem 0; }
+    }
+    @media print {
+      @page { margin: 13mm; }
+      body, .hero { background: white; color: black; font-size: 10pt; }
+      .wrap { width: 100%; }
+      .top, .print, .wave, .footer, .skip { display: none; }
+      .hero, .section { display: block; }
+      .intro, .section { padding: 0 0 .8rem; }
+      .section { margin-bottom: .8rem; }
+      .affiliation, .lead, a, .actions a, .meta { color: black; }
+      .actions { margin-top: .5rem; }
+      h1 { font-size: 34pt; }
+      h2 { font-size: 19pt; margin-bottom: .5rem; }
+      h2, h3, summary { break-after: avoid; }
+      .entries > li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="#top">Boris Arseniev</a>
+    <nav class="nav" aria-label="CV sections">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#appointments">Appointments</a>
+      <a href="#education">Education</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#talks">Talks</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="content">
+    <header class="hero">
+      <div class="intro">
+        <p class="affiliation">Research Engineer · Skoltech</p>
+        <h1>Boris Arseniev</h1>
+        <p class="lead">I develop quantum algorithms for differential equations, with a focus on simulating wave propagation.</p>
+        <div class="actions">
+          <button type="button" class="print" id="print-cv">Print / save CV</button>
+          <a href="mailto:boris.arseniev@skoltech.ru">Email</a>
+          <a href="https://github.com/barseniev">GitHub</a>
+        </div>
+      </div>
+      <canvas class="wave" id="wave" width="720" height="520" aria-hidden="true"></canvas>
+    </header>
+
+    <section class="section" id="research">
+      <h2>Research</h2>
+      <div>
+        <p class="summary">My research uses Hamiltonian simulation, quantum linear-system solvers, and Carleman linearization to study differential equations on quantum computers. I also investigate variational quantum algorithms, error mitigation, and error correction.</p>
+        <ul class="topics" aria-label="Research topics">
+          <li>Wave equations</li><li>Hamiltonian simulation</li><li>Nonlinear dynamics</li>
+        </ul>
+        <h3 class="subheading">Research projects</h3>
+        <ul class="entries">
+          <li><strong>Quantum algorithms for nonlinear dynamics</strong><p class="meta">Russian Science Foundation grant · 2026–present</p><p class="description">Algorithm development and numerical simulation for nonlinear systems.</p></li>
+          <li><strong>Quantum algorithms for full-wave seismic inversion</strong><p class="meta">2023–present</p><p class="description">Development and numerical simulation of quantum algorithms for the wave equation.</p></li>
+          <li><strong>National Roadmap for Quantum Computing</strong><p class="meta">2022–2023</p><p class="description">Numerical simulation and analysis of variational quantum algorithms.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Add new papers at the top of the list and link to their DOI. -->
+    <section class="section" id="publications">
+      <h2>Publications</h2>
+      <ul class="entries">
+        <li>
+          <p class="meta"><cite>Quantum Reports</cite> · 7(4), 47 · 2025</p>
+          <h3 class="paper-title"><a href="https://doi.org/10.3390/quantum7040047">Quantum simulation of variable-speed multidimensional wave equations via Clifford-assisted Pauli decomposition</a></h3>
+          <p class="meta"><strong>B. Arseniev</strong> and I. Zacharov</p>
+          <p class="description">A method for simulating wave propagation with varying speeds using commuting Pauli terms and Clifford gates.</p>
+        </li>
+        <li>
+          <p class="meta"><cite>Physical Review A</cite> · 111, 042625 · 2025</p>
+          <h3 class="paper-title"><a href="https://doi.org/10.1103/PhysRevA.111.042625">High-order schemes for solving partial differential equations on a quantum computer</a></h3>
+          <p class="meta"><strong>B. Arseniev</strong>, D. Guskov, R. Sengupta, and I. Zacharov</p>
+          <p class="description">An analysis of how higher-order discretization affects qubit requirements and Trotter steps for the one-dimensional wave equation.</p>
+        </li>
+        <li>
+          <p class="meta"><cite>Physical Review A</cite> · 109, 052629 · 2024</p>
+          <h3 class="paper-title"><a href="https://doi.org/10.1103/PhysRevA.109.052629">Tridiagonal matrix decomposition for Hamiltonian simulation on a quantum computer</a></h3>
+          <p class="meta"><strong>B. Arseniev</strong>, D. Guskov, R. Sengupta, J. Biamonte, and I. Zacharov</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="appointments">
+      <h2>Appointments</h2>
+      <ul class="entries">
+        <li><h3>Research Engineer</h3><p class="meta">Skolkovo Institute of Science and Technology (Skoltech) · 2023–present</p><p class="description">Develop and analyze quantum algorithms for partial differential equations and supervise MSc and BSc students.</p></li>
+        <li><h3>Research Intern</h3><p class="meta">Skoltech · 2022–2023</p><p class="description">Performed numerical simulations and analysis of variational quantum algorithms.</p></li>
+      </ul>
+    </section>
+
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <ul class="entries">
+        <li><h3>PhD in Computational and Data Science and Engineering</h3><p class="meta">Skoltech · 2021–2026</p><p class="description">Thesis: <cite>On solving the wave equation on a quantum computer</cite></p></li>
+        <li><h3>MSc in Information Systems &amp; Technology</h3><p class="meta">Skoltech · 2019–2021</p><p class="description">Thesis: <cite>Control and emulation of polariton based graph minimisers</cite></p></li>
+        <li><h3>BSc in Physics</h3><p class="meta">Saint Petersburg State University · 2015–2019</p></li>
+      </ul>
+    </section>
+
+    <section class="section" id="teaching">
+      <h2>Teaching</h2>
+      <ul class="entries">
+        <li><h3>Quantum Computing</h3><p class="meta">Teaching Assistant · Skoltech · September–October 2026</p><p class="description">Helped with homework assignments and the final exam.</p></li>
+        <li><h3>High Performance Python Lab</h3><p class="meta">Teaching Assistant · Skoltech · November–December 2022</p><p class="description">Led weekly practice sessions and graded assignments.</p></li>
+      </ul>
+    </section>
+
+    <section class="section" id="talks">
+      <h2>Talks &amp;<br> conferences</h2>
+      <div>
+        <ul class="entries">
+          <li><h3>On solving the wave equation on a quantum computer</h3><p class="meta">Invited thesis talks · 2026</p><p class="description">Lebedev Physical Institute (June), Institute of Numerical Mathematics of the Russian Academy of Sciences (April), Dukhov All-Russian Scientific Research Institute of Automation (March), and Russian Quantum Center (February).</p></li>
+          <li><h3>Depth reduction in quantum circuits via parallelization and classical offloading</h3><p class="meta">TQC · Bengaluru · September 2025 · With D. Rabinovich and E. Campos</p></li>
+          <li><h3>Oracle-free decomposition of banded Hamiltonians for quantum simulation</h3><p class="meta">AQIS · Hong Kong · August 2025 · With D. Guskov, R. Sengupta, and I. Zacharov</p></li>
+          <li><h3>Efficient classical simulation of Trotterized quantum circuits with structured unitaries</h3><p class="meta">ICQT · Moscow · July 2025</p></li>
+        </ul>
+        <details>
+          <summary>Earlier talks &amp; conferences</summary>
+          <ul class="entries">
+            <li><h3>Search for the order of Pauli operators that reduces the Trotter error</h3><p class="meta">TQC · Okinawa · September 2024</p></li>
+            <li><h3>Quantum variational least squares problem solver</h3><p class="meta">International School of Quantum Technologies · Miass · February–March 2024</p></li>
+            <li><h3>Efficient solution of the wave equation using a quantum computer</h3><p class="meta">Prospects for Mathematical Modeling of Physical Processes in Multiscale Geological Environments · Sochi · October 2023</p></li>
+            <li><h3>Quantum algorithms for solving differential equations</h3><p class="meta">Invited talk · Higher School of Economics · October 2023</p></li>
+            <li><h3>Multiprocessing in Python</h3><p class="meta">Invited talk · MISiS · December 2022</p></li>
+            <li><h3>Solving wave equation with quantum computer</h3><p class="meta">Invited talk · Skoltech Quantum Summer School · July 2022</p></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="other">
+      <h2>Patent, award<br> &amp; tools</h2>
+      <ul class="entries">
+        <li><h3>Hybrid full-waveform seismic inversion method using quantum and digital computing devices</h3><p class="meta">Russian patent application No. 2 843 261 · 2025</p></li>
+        <li><h3>Winner, 2nd All-Russian Quantum Hackathon «Quantum NN»</h3><p class="meta">November 2024</p><p class="description">Developed a hybrid quantum–classical neural network for a materials science task.</p></li>
+        <li><h3>Scientific computing</h3><p class="description">Python, Numba, Cython, multiprocessing, and Qiskit. Deployed and benchmarked workloads on Skoltech’s Zhores supercomputer. Numerical research code is available on <a href="https://github.com/barseniev">GitHub</a>.</p></li>
+        <li><h3>Languages</h3><p class="description">Russian (native), English (fluent)</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span class="meta">Boris Arseniev · Moscow, Russia</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script>
+    const printButton = document.querySelector('#print-cv');
+    const disclosures = [...document.querySelectorAll('details')];
+    let openedForPrint = [];
+
+    printButton.addEventListener('click', () => window.print());
+    window.addEventListener('beforeprint', () => {
+      openedForPrint = disclosures.filter(disclosure => !disclosure.open);
+      openedForPrint.forEach(disclosure => { disclosure.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+      openedForPrint.forEach(disclosure => { disclosure.open = false; });
+      openedForPrint = [];
+    });
+
+    // Decorative wave-packet illustration, drawn locally without external assets.
+    const canvas = document.querySelector('#wave');
+    const context = canvas.getContext('2d');
+    if (context) {
+      const { width, height } = canvas;
+      const fade = context.createLinearGradient(0, 0, width, 0);
+      fade.addColorStop(0, 'rgba(126, 219, 185, 0)');
+      fade.addColorStop(.28, 'rgba(126, 219, 185, .37)');
+      fade.addColorStop(.78, 'rgba(173, 235, 197, .72)');
+      fade.addColorStop(1, 'rgba(126, 219, 185, .14)');
+      context.strokeStyle = fade;
+      for (let row = 0; row < 30; row++) {
+        context.beginPath();
+        for (let x = 0; x <= width; x += 3) {
+          const t = x / width;
+          const envelope = Math.exp(-Math.pow((t - .62) / .31, 2));
+          const displacement = Math.sin(t * 18 - row * .29) * envelope * (28 + row * 2.4);
+          const y = height * .21 + row * 10 + displacement;
+          if (x === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        }
+        context.stroke();
+      }
+    }
+  </script>
+</body>
 </html>
