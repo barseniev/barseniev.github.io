@@ -56,6 +56,11 @@
       background: #d7ebd8; color: var(--dark); font: inherit; font-weight: 650; cursor: pointer;
     }
     .print:hover { background: white; }
+    .actions .pdf {
+      border: 1px solid #b7dbce; border-radius: .3rem;
+      padding: .48rem .85rem; text-decoration: none; font-weight: 650;
+    }
+    .actions .pdf:hover { background: #254741; }
     .wave { width: 100%; height: 100%; min-height: 17rem; display: block; }
     .section { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.45fr); gap: 1.2rem 2.5rem; padding: 2.75rem 0; border-bottom: 1px solid var(--rule); }
     .section:last-child { border-bottom: 0; }
@@ -84,6 +89,7 @@
       body, .hero { background: white; color: black; font-size: 10pt; }
       .wrap { width: 100%; }
       .top, .print, .wave, .footer, .skip { display: none; }
+      .top, .print, .pdf, .wave, .footer, .skip { display: none; }
       .hero, .section { display: block; }
       .intro, .section { padding: 0 0 .8rem; }
       .section { margin-bottom: .8rem; }
@@ -118,6 +124,7 @@
         <p class="lead">I develop quantum algorithms for differential equations, with a focus on simulating wave propagation.</p>
         <div class="actions">
           <button type="button" class="print" id="print-cv">Print / save CV</button>
+          <a class="pdf" href="cv.pdf" download="Boris-Arseniev-CV.pdf">Download CV (PDF)</a>
           <a href="mailto:boris.arseniev@skoltech.ru">Email</a>
           <a href="https://github.com/barseniev">GitHub</a>
         </div>
